@@ -79,7 +79,6 @@ describe("llmsFromModelConfig requestOptions merging", () => {
       },
       slashCommands: [],
       tools: [],
-      allowAnonymousTelemetry: false,
     } as ContinueConfig;
     vi.clearAllMocks();
   });

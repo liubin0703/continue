@@ -5,9 +5,15 @@ import {
   SecretType,
 } from "@continuedev/config-yaml";
 
-import { ControlPlaneProxyInfo } from "../../../control-plane/analytics/IAnalyticsProvider.js";
-import { Telemetry } from "../../../util/posthog.js";
+
+
 import OpenAI from "../OpenAI.js";
+
+interface ControlPlaneProxyInfo {
+  profileId: string;
+  controlPlaneProxyUrl: string;
+  workOsAccessToken: string;
+}
 
 import type { Chunk, LLMOptions } from "../../../index.js";
 import { LLMConfigurationStatuses } from "../../constants.js";
@@ -100,7 +106,6 @@ class ContinueProxy extends OpenAI {
 
   protected _getHeaders() {
     const headers: any = super._getHeaders();
-    headers["x-continue-unique-id"] = Telemetry.uniqueId;
     return headers;
   }
 
