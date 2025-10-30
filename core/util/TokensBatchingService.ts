@@ -1,4 +1,4 @@
-import { Telemetry } from "./posthog.js";
+
 
 interface TokenBatch {
   model: string;
@@ -62,7 +62,6 @@ export class TokensBatchingService {
   private flushBatch(key: string, batch: TokenBatch): void {
     if (batch.count === 0) return;
 
-    void Telemetry.capture(
       "tokens_generated_batch",
       {
         model: batch.model,
@@ -74,9 +73,7 @@ export class TokensBatchingService {
         avgGeneratedTokens: Math.round(
           batch.totalGeneratedTokens / batch.count,
         ),
-      },
-      true,
-    );
+      });
 
     this.batches.delete(key);
   }

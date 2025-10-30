@@ -105,14 +105,12 @@ export class SentryLogger {
   }
 
   static async setup(
-    allowAnonymousTelemetry: boolean,
     uniqueId: string,
     ideInfo: IdeInfo,
     userEmail?: string,
   ) {
     // TODO: Remove Continue team member check once Sentry is ready for all users
-    SentryLogger.allowTelemetry =
-      allowAnonymousTelemetry && isContinueTeamMember(userEmail);
+    SentryLogger.allowTelemetry = false; // Disable telemetry
     SentryLogger.uniqueId = uniqueId;
     SentryLogger.ideInfo = ideInfo;
     SentryLogger.os = os.platform();

@@ -3,7 +3,7 @@ import { COUNT_COMPLETION_REJECTED_AFTER } from "../util/parameters";
 import { fetchwithRequestOptions } from "@continuedev/fetch";
 import { getControlPlaneEnvSync } from "../control-plane/env";
 import { DataLogger } from "../data/log";
-import { Telemetry } from "../util/posthog";
+
 import { NextEditOutcome } from "./types";
 
 export class NextEditLoggingService {
@@ -220,7 +220,6 @@ export class NextEditLoggingService {
     if (outcome.requestId && outcome.accepted !== undefined) {
       void this.logAcceptReject(outcome.requestId, outcome.accepted);
     }
-    void Telemetry.capture("nextEditOutcome", outcome, true);
   }
 
   private async logAcceptReject(
@@ -228,9 +227,6 @@ export class NextEditLoggingService {
     accepted: boolean,
   ): Promise<void> {
     try {
-      if (!Telemetry.client) {
-        return;
-      }
 
       const controlPlaneEnv = getControlPlaneEnvSync("production");
       const resp = await fetchwithRequestOptions(

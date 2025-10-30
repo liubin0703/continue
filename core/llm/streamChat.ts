@@ -4,7 +4,7 @@ import { ConfigHandler } from "../config/ConfigHandler";
 import { usesCreditsBasedApiKey } from "../config/usesFreeTrialApiKey";
 import { FromCoreProtocol, ToCoreProtocol } from "../protocol";
 import { IMessenger, Message } from "../protocol/messenger";
-import { Telemetry } from "../util/posthog";
+
 import { TTS } from "../util/tts";
 import { isOutOfStarterCredits } from "./utils/starterCredits";
 
@@ -60,13 +60,7 @@ export async function* llmStreamChat(
       if (!slashCommand) {
         throw new Error(`Unknown slash command ${command.name}`);
       }
-      void Telemetry.capture(
-        "useSlashCommand",
-        {
-          name: command.name,
-        },
-        true,
-      );
+
       if (!slashCommand.run) {
         console.error(
           `Slash command ${command.name} (${command.source}) has no run function`,
@@ -143,14 +137,11 @@ export async function* llmStreamChat(
         void TTS.read(next.value?.completion);
       }
 
-      void Telemetry.capture(
         "chat",
         {
           model: model.model,
           provider: model.providerName,
-        },
-        true,
-      );
+        });
 
       void checkForOutOfStarterCredits(configHandler, messenger);
 

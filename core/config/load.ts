@@ -137,9 +137,7 @@ function loadSerializedConfig(
     };
   }
 
-  if (config.allowAnonymousTelemetry === undefined) {
-    config.allowAnonymousTelemetry = true;
-  }
+  
 
   if (ideSettings.remoteConfigServerUrl) {
     try {
@@ -657,7 +655,7 @@ async function finalToBrowserConfig(
   ide: IDE,
 ): Promise<BrowserSerializedContinueConfig> {
   return {
-    allowAnonymousTelemetry: final.allowAnonymousTelemetry,
+    
     completionOptions: final.completionOptions,
     slashCommands: final.slashCommands?.map(({ run, ...rest }) => ({
       ...rest,
