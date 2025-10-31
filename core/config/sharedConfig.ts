@@ -43,7 +43,12 @@ export const sharedConfigSchema = z
 
 export type SharedConfigSchema = z.infer<typeof sharedConfigSchema>;
 
-// For security in case of damaged config file, try to salvage any security-related values
+/**
+ * Extracts and returns any valid security-related shared configuration values from an arbitrary object.
+ *
+ * @param sharedConfig - An input object (possibly corrupted or partially-formed) that may contain shared config keys
+ * @returns A partial SharedConfigSchema containing only the successfully validated fields (`disableIndexing`, `disableSessionTitles`, and `disableAutocompleteInFiles`) copied from `sharedConfig`
+ */
 export function salvageSharedConfig(sharedConfig: object): SharedConfigSchema {
   const salvagedConfig: SharedConfigSchema = {};
   
@@ -81,7 +86,17 @@ export function salvageSharedConfig(sharedConfig: object): SharedConfigSchema {
 //   must be added BEFORE config.ts and remote server config apply for JSON
 //   for security reasons
 // - setSharedModelsFromSharedConfig - exists because of selectedModelsByRole
-//   Which don't exist on SerializedContinueConfig/Config types, so must be added after the fact
+/**
+ * Apply shared configuration values onto a shallow copy of a continue/config object.
+ *
+ * Copies `continueConfig`, applies any defined fields from `sharedConfig` into
+ * the corresponding nested places (tabAutocompleteOptions, ui, experimental, and top-level flags),
+ * and returns the resulting modified copy.
+ *
+ * @param continueConfig - The original continue/config object to copy and update
+ * @param sharedConfig - Shared configuration values to apply where defined
+ * @returns A shallow copy of `continueConfig` with `sharedConfig` fields applied
+ */
 export function modifyAnyConfigWithSharedConfig<
   T extends
     | ContinueConfig

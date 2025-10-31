@@ -75,6 +75,20 @@ async function loadRules(ide: IDE) {
 
   return { rules, errors };
 }
+/**
+ * Load and assemble the runtime Continue configuration for the IDE, enriching it with migrated settings, workspace rules, slash commands, MCP servers, tools, context providers, selected models, TTS setup, and control-plane proxy information.
+ *
+ * @param options.ide - IDE integration providing workspace, settings, and environment info
+ * @param options.controlPlaneClient - Client used to query control-plane authentication and tokens
+ * @param options.llmLogger - Logger used for LLM-related diagnostics
+ * @param options.overrideConfigJson - Optional in-memory JSON config to use instead of on-disk JSON
+ * @param options.overrideConfigYaml - Optional in-memory YAML config that overrides on-disk YAML
+ * @param options.profileId - Profile identifier used when attaching control-plane proxy info
+ * @param options.overrideConfigYamlByPath - Optional filesystem path or URI to a YAML config to load instead of the default path
+ * @param options.orgScopeId - Optional organization scope identifier used during config resolution
+ * @param options.packageIdentifier - Package identifier used when resolving package-scoped config
+ * @returns A ConfigResult containing the assembled ContinueConfig and any validation or non-fatal errors; `configLoadInterrupted` indicates if loading was aborted before producing a complete config
+ */
 export default async function doLoadConfig(options: {
   ide: IDE;
   controlPlaneClient: ControlPlaneClient;

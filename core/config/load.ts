@@ -111,6 +111,20 @@ const configMergeKeys = {
   customCommands: (a: any, b: any) => a.name === b.name,
 };
 
+/**
+ * Loads and validates a serialized configuration, applying remote and workspace merges as configured.
+ *
+ * Reads config.json when no override is provided, validates it, optionally merges a remote config from
+ * `ideSettings.remoteConfigServerUrl`, and merges each workspace config according to its mergeBehavior.
+ *
+ * @param workspaceConfigs - Per-workspace configuration objects to merge into the base config
+ * @param ideSettings - IDE settings that may specify a remote config server URL
+ * @param ideType - The IDE type used to determine platform-specific behavior
+ * @param overrideConfigJson - If provided, this config is used as the base instead of reading config.json
+ * @param ide - IDE integration used for platform-specific checks
+ * @returns A ConfigResult containing the final merged SerializedContinueConfig (or `undefined` if loading was interrupted due to fatal validation errors), an array of validation errors, and a `configLoadInterrupted` flag that is `true` when a fatal validation error prevented completing the load
+ * @throws If no override is provided and the local config.json cannot be read or parsed
+ */
 function loadSerializedConfig(
   workspaceConfigs: ContinueRcJson[],
   ideSettings: IdeSettings,
@@ -650,6 +664,18 @@ function llmToSerializedModelDescription(llm: ILLM): ModelDescription {
   };
 }
 
+/**
+ * Convert an internal ContinueConfig into a browser-safe serialized configuration.
+ *
+ * Produces a trimmed representation of `final` suitable for client consumption:
+ * - serializes models and selected models per role into `ModelDescription` objects,
+ * - converts tools, context providers, and slash commands into browser-friendly forms,
+ * - includes UI, docs, rules, experimental flags, MCP statuses, tab-autocomplete options, and platform usage.
+ *
+ * @param final - The fully resolved internal ContinueConfig to serialize for the browser
+ * @param ide - The IDE instance (used to derive platform-specific information)
+ * @returns A BrowserSerializedContinueConfig containing only the fields required by the client, with models and selected models converted to serialized model descriptions and other server-only data omitted
+ */
 async function finalToBrowserConfig(
   final: ContinueConfig,
   ide: IDE,
