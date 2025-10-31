@@ -26,6 +26,17 @@ import { findLast } from "../util/findLast";
 
 import { recursiveStream } from "./recursiveStream";
 
+/**
+ * Builds and renders the edit prompt for the given LLM using its edit template.
+ *
+ * @param prefix - Code or text that appears before the region to be edited
+ * @param highlighted - The code fragment to be edited (the focus region)
+ * @param suffix - Code or text that appears after the region to be edited
+ * @param llm - The language model instance whose prompt template and renderer are used
+ * @param userInput - The user's instruction or description of the desired edit
+ * @param language - Optional language identifier (defaults to an empty string when undefined)
+ * @returns The rendered prompt, either a string or an array of `ChatMessage` objects
+ */
 function constructEditPrompt(
   prefix: string,
   highlighted: string,

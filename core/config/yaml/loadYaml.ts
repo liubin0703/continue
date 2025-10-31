@@ -411,6 +411,25 @@ export async function configYamlToContinueConfig(options: {
   return { config: continueConfig, errors: localErrors };
 }
 
+/**
+ * Load an Assistant YAML configuration, convert it to a runtime ContinueConfig, and apply shared configuration.
+ *
+ * Converts a loaded/unrolled Assistant YAML into a ContinueConfig by resolving prompts, models, MCP and context providers,
+ * merges any local and YAML-level errors, and then applies global/shared configuration before returning the final config.
+ *
+ * @param options - Function options.
+ * @param options.ide - The IDE integration being used.
+ * @param options.ideSettings - IDE-specific settings that affect loading/conversion.
+ * @param options.ideInfo - Metadata about the IDE environment.
+ * @param options.uniqueId - Unique identifier used when loading models and related resources.
+ * @param options.llmLogger - Logger used for LLM/model loading operations.
+ * @param options.workOsAccessToken - Optional Work OS access token used by some providers.
+ * @param options.overrideConfigYaml - Optional pre-unrolled Assistant config to use instead of loading from the package.
+ * @param options.controlPlaneClient - Control plane client used to fetch remote blocks when needed.
+ * @param options.orgScopeId - Optional organization scope identifier used for org-scoped resources.
+ * @param options.packageIdentifier - Identifier for the package (file or other source) being loaded.
+ * @returns A ConfigResult containing the resolved ContinueConfig (or `undefined` if loading was interrupted or failed), an array of accumulated validation/errors, and `configLoadInterrupted` indicating a fatal load interruption.
+ */
 export async function loadContinueConfigFromYaml(options: {
   ide: IDE;
   ideSettings: IdeSettings;

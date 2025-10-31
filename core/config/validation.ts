@@ -4,9 +4,10 @@ import { ModelDescription, SerializedContinueConfig } from "../";
 
 
 /**
- * Validates a SerializedContinueConfig object to ensure all properties are correctly formed.
- * @param config The configuration object to validate.
- * @returns An array of error messages if there are any. Otherwise, the config is valid.
+ * Validate a SerializedContinueConfig and collect any configuration issues.
+ *
+ * @param config - The configuration to validate.
+ * @returns An array of ConfigValidationError objects describing problems found, or `undefined` if the config is valid.
  */
 export function validateConfig(config: SerializedContinueConfig) {
   const errors: ConfigValidationError[] = [];

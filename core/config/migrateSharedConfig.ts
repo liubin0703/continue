@@ -11,10 +11,14 @@ import { GlobalContext } from "../util/GlobalContext";
 import { resolveSerializedConfig } from "./load";
 import { SharedConfigSchema } from "./sharedConfig";
 
-/*
-  This migration function eliminates deprecated values from the json file
-  And writes them to the shared config
-*/
+/**
+ * Migrate deprecated settings from a JSON config file into the shared configuration and remove them from the file.
+ *
+ * Moves legacy keys (for example: indexing, session title, UI, experimental, and tab autocomplete options) into the shared config using safe merges where appropriate, and updates the stored config file to exclude migrated values. Applies updates only when migration changes are detected.
+ *
+ * @param filepath - Path to the JSON configuration file to migrate
+ * @param ide - IDE instance used for context-specific operations
+ */
 export function migrateJsonSharedConfig(filepath: string, ide: IDE): void {
   const globalContext = new GlobalContext();
   const currentSharedConfig = globalContext.getSharedConfig(); // for merging security concerns
